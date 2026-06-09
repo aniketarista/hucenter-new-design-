@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Hills Recovery – 5-Star Drug & Alcohol Rehab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- BRAND IDENTITY COLOR VARIABLE MATRIX --- */
+        :root {
+            --navy-deep: #062343;         /* Hero Overlay, Partners, Therapies, Form */
+            --navy-darker: #041931;       /* Extra deep navy sections */
+            --sky-blue: #1c8adb;          /* Service Accordion, Footer Base BG */
+            --sky-blue-light: #e6f4fc;    /* More About Us Section BG */
+            --lime-green: #89c53f;        /* Main Action Buttons & Highlights */
+            --lime-green-hover: #77b033;
+            --text-dark: #2b303a;
+            --text-muted: #666666;
+            --bg-light-grey: #f0f4f8;     /* Testimonials BG */
+            --border-color: #d1dbe5;
+        }
+
+        /* --- BASIC RESET & ARCHITECTURE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border-radius: 30px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            text-align: center;
+            border: none;
+        }
+        .btn-lime {
+            background-color: var(--lime-green);
+            color: #ffffff;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .btn-lime:hover {
+            background-color: var(--lime-green-hover);
+        }
+        .btn-sky {
+            background-color: var(--sky-blue);
+            color: #ffffff;
+        }
+        .btn-outline-lime {
+            border: 2px solid var(--lime-green);
+            color: var(--lime-green);
+            background: transparent;
+        }
+
+        /* --- 1. REDESIGNED FULL-WIDTH STICKY NAVIGATION BAR --- */
+
+        /* Thin lime accent strip across very top */
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--lime-green), #6dbf32);
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9000;
+            background: #ffffff;
+            border-bottom: 1px solid rgba(4, 25, 49, 0.08);
+            box-shadow: 0 2px 16px rgba(4, 25, 49, 0.07);
+            padding: 0 5%;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            transition: box-shadow 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 4px 28px rgba(4, 25, 49, 0.13);
+        }
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        /* Logo */
+        .nav-center-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .brand-logo-img {
+            height: 62px;
+            width: auto;
+            object-fit: contain;
+            /* no filter — show logo in natural colors on white bg */
+            transition: opacity 0.2s ease;
+        }
+        .nav-center-brand:hover .brand-logo-img {
+            opacity: 0.85;
+        }
+        /* Divider between logo and tagline */
+        .nav-divider {
+            width: 1px;
+            height: 32px;
+            background: rgba(4, 25, 49, 0.15);
+            flex-shrink: 0;
+        }
+        /* Center tagline */
+        .nav-tagline {
+            flex: 1;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.6;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* Right buttons */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .nav-label { display: none; }
+        .nav-left, .nav-right { display: contents; }
+
+        .nav-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 11px 24px;
+            border: 2px solid var(--navy-deep);
+            border-radius: 30px;
+            color: var(--navy-deep);
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+        .nav-btn-outline:hover {
+            background: var(--navy-deep);
+            color: #ffffff;
+            border-color: var(--navy-deep);
+        }
+        .nav-btn-solid {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 26px;
+            border-radius: 30px;
+            background: var(--lime-green);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--lime-green);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 14px rgba(137, 197, 63, 0.38);
+        }
+        .nav-btn-solid:hover {
+            background: #6dbf32;
+            border-color: #6dbf32;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(109, 191, 50, 0.5);
+        }
+
+        /* --- 2. PARALLAX HERO SECTION --- */
+        .hero-parallax-container {
+            position: relative;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 170px 6% 70px 6%;
+            background-image: url('https://d9hhrg4mnvzow.cloudfront.net/hucenters.com/recovery/f4d43072-new-banner-image_11hc0w0000000000000000.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        /* Dark overlay so hero text is always readable */
+        .hero-parallax-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                rgba(4, 25, 49, 0.82) 0%,
+                rgba(4, 25, 49, 0.60) 55%,
+                rgba(4, 25, 49, 0.20) 100%
+            );
+            z-index: 1;
+        }
+        .hero-inner-card {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 40px;
+            max-width: 1100px;
+            width: 100%;
+            align-items: center;
+        }
+        /* LEFT side */
+        .hero-left {
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-pretitle {
+            font-size: 13px;
+            color: var(--lime-green);
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .hero-left h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .hero-left h1 span { color: var(--lime-green); }
+        .hero-checklist {
+            list-style: none;
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .hero-checklist li {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-checklist li::before {
+            content: '✓';
+            color: var(--lime-green);
+            font-weight: 900;
+            font-size: 15px;
+        }
+        .hero-action-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .hero-action-row .btn {
+            padding: 14px 28px;
+            font-size: 15px;
+        }
+        .hero-footer-link {
+            font-size: 13px;
+            color: #ffffff;
+            text-decoration: none;
+            display: block;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .hero-footer-link:hover { text-decoration: underline; }
+        /* RIGHT side — insurance form card */
+        .hero-form-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 28px 26px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            color: var(--text-dark);
+        }
+        .hero-form-card h3 {
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--navy-deep);
+            margin-bottom: 18px;
+        }
+        .form-row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .form-row-1col {
+            margin-bottom: 10px;
+        }
+        .hero-form-card input:not([type="radio"]):not([type="checkbox"]),
+        .hero-form-card select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #ccd8e8;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .hero-form-card input:not([type="radio"]):not([type="checkbox"]):focus { border-color: var(--lime-green); }
+        .hero-form-card input:not([type="radio"]):not([type="checkbox"])::placeholder { color: #aab4c0; }
+        .hero-form-card input[type="radio"],
+        .hero-form-card input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            padding: 0;
+            cursor: pointer;
+            accent-color: var(--navy-deep);
+            flex-shrink: 0;
+        }
+        .form-radio-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            flex-wrap: nowrap;
+        }
+        .form-radio-row span { font-weight: 600; color: var(--text-dark); white-space: nowrap; }
+        .form-radio-row label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .form-radio-row input[type="radio"] {
+            flex-shrink: 0;
+            margin-top: 0;
+        }
+        .form-consent-row {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: flex-start;
+        }
+        .form-consent-row input[type="checkbox"] { margin-top: 3px; }
+        .form-consent-row p {
+            font-size: 11px;
+            color: #777;
+            line-height: 1.5;
+        }
+        .btn-verify-now {
+            width: 100%;
+            background: var(--navy-deep);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+        .btn-verify-now:hover { background: #0a3a6e; }
+        .instant-verify-text {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #888;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        /* Responsive hero */
+        @media (max-width: 900px) {
+            .hero-inner-card {
+                grid-template-columns: 1fr;
+            }
+            .hero-form-card { max-width: 100%; }
+            .hero-left h1 { font-size: 26px; }
+        }
+
+        /* --- 3. INSURANCE PARTNER NETWORK BANNER --- */
+        .insurance-section {
+            background-color: #ffffff;
+            color: var(--navy-deep);
+            padding: 60px 6%;
+            text-align: center;
+            border-top: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+            overflow: hidden;
+        }
+        .insurance-tagline {
+            font-size: 14px;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .insurance-section h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            max-width: 900px;
+            margin: 0 auto 15px;
+            line-height: 1.25;
+        }
+        .insurance-section .separator-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--sky-blue);
+            margin: 15px auto;
+            opacity: 0.6;
+        }
+        .btn-instant-verify {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--lime-green) 0%, var(--lime-green-hover) 100%);
+            color: #ffffff !important;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(137, 197, 63, 0.4);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: buttonGlowPulse 2.5s infinite ease-in-out;
+        }
+        .btn-instant-verify::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-instant-verify:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(137, 197, 63, 0.55);
+        }
+        .btn-instant-verify:hover::after {
+            opacity: 1;
+        }
+        @keyframes buttonGlowPulse {
+            0% { box-shadow: 0 8px 25px rgba(137, 197, 63, 0.3); }
+            50% { box-shadow: 0 8px 35px rgba(137, 197, 63, 0.6); }
+            100% { box-shadow: 0 8px 25px rgba(137, 197, 63, 0.3); }
+        }
+
+        /* --- 4. TOP HORIZONTAL IMAGE SHOWCASE STRIP --- */
+        .horizontal-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .strip-img-block {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-right: 3px solid #ffffff;
+        }
+        .strip-img-block:last-child { border-right: none; }
+
+        /* --- 10. LOWER HORIZONTAL IMAGE RIBBON --- */
+        .lower-ribbon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 180px;
+            width: 100%;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+        .ribbon-img-cell {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-right: 2px solid #ffffff;
+        }
+        .ribbon-img-cell:last-child { border-right: none; }
+
+        /* --- 5. "MORE ABOUT US" CONTENT AREA + BADGES --- */
+        .about-us-section {
+            position: relative;
+            min-height: 400px;
+            overflow: hidden;
+            padding: 60px 8%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1500&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .about-us-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(230, 244, 252, 0.7);
+            z-index: 1;
+        }
+        .about-us-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .about-us-label {
+            font-size: 12px;
+            color: var(--sky-blue);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .about-us-content p {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            font-size: 17px;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        .about-us-content p strong {
+            color: var(--navy-deep);
+            font-style: italic;
+        }
+        .about-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .about-cta-group .btn {
+            padding: 12px 26px;
+            font-size: 14px;
+        }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+        .badge-placeholder-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #ffffff;
+            border: 2px dashed #b9cbd9;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #627d93;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        /* --- 6. TREATMENT SERVICES ACCORDION MODULE --- */
+        /* --- 6. SIGNATURE PROGRAMS (CARDS GRID) --- */
+        .programs-section {
+            background-color: var(--bg-light-grey);
+            padding: 65px 6%;
+            text-align: center;
+        }
+        .programs-section .section-label {
+            font-size: 12px;
+            color: var(--sky-blue);
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .programs-section h2 {
+            font-size: 30px;
+            max-width: 800px;
+            margin: 0 auto 10px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            line-height: 1.25;
+        }
+        .programs-section .section-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto 35px;
+            text-align: left;
+        }
+        .program-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sky-blue), var(--lime-green));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .program-card:hover::before {
+            opacity: 1;
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
+        }
+        .program-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: var(--sky-blue-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .program-card-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--sky-blue);
+        }
+        .program-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .program-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .program-card-link {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--sky-blue);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+            margin-top: auto;
+        }
+        .program-card-link:hover {
+            color: var(--lime-green);
+        }
+        .programs-section .btn {
+            padding: 14px 35px;
+            font-size: 15px;
+        }
+
+        /* --- 7. MODERN 4X4 PHOTO GALLERY GRID --- */
+        .modern-gallery-section {
+            padding: 60px 6%;
+            background-color: #ffffff;
+        }
+        .gallery-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .gallery-title h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--navy-deep);
+        }
+        .gallery-title h2 span:first-child { color: var(--lime-green); }
+        .gallery-title h2 span.underline-text { text-decoration: underline; }
+        .gallery-desc-right {
+            max-width: 450px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .gallery-desc-right a {
+            color: var(--lime-green);
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+        }
+        .matrix-grid-4x4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .matrix-cell-photo {
+            width: 100%;
+            height: 160px;
+            background-color: #e2e8f0;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            transition: transform 0.25s ease;
+        }
+        .matrix-cell-photo:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- 8. INNOVATIVE THERAPIES MODULE (SPLIT VIEW) --- */
+        .therapies-split-block {
+            display: flex;
+            width: 100%;
+            background-color: var(--navy-deep);
+            color: #ffffff;
+        }
+        .therapies-left-content {
+            flex: 1.2;
+            padding: 65px 6% 65px 8%;
+        }
+        .therapies-right-graphic {
+            flex: 0.8;
+            background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .therapies-left-content .tag-label {
+            font-size: 11px;
+            color: var(--sky-blue);
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .therapies-left-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .therapies-left-content h2 span { color: var(--lime-green); }
+        .therapies-left-content p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .bullets-dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+            margin-bottom: 35px;
+        }
+        .bullet-item {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f1f5f9;
+        }
+        .bullet-item::before {
+            content: "✓";
+            color: var(--lime-green);
+            font-weight: bold;
+        }
+        .therapies-left-content .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+        }
+
+        /* --- 9. CLIENT TESTIMONIAL QUOTE BUBBLES --- */
+        .testimonials-section {
+            position: relative;
+            min-height: 450px;
+            overflow: hidden;
+            padding: 70px 6%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1500&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(240, 244, 248, 0.9);
+            z-index: 1;
+        }
+        .testimonials-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .testimonials-section h2 {
+            font-size: 28px;
+            color: var(--navy-deep);
+            font-style: italic;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+        .testimonials-slider-wrapper {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 45px;
+        }
+        .testimonials-slider-container {
+            overflow: hidden;
+            width: 100%;
+        }
+        .testimonials-slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            gap: 24px;
+        }
+        .testimonial-slide {
+            flex: 0 0 calc(33.333% - 16px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .quote-bubble-card {
+            background-color: rgba(6, 35, 67, 0.95);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            font-size: 13.5px;
+            line-height: 1.6;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 100%;
+            min-height: 230px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .quote-bubble-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(6, 35, 67, 0.2);
+        }
+        /* Bubble arrow tail pointing down */
+        .quote-bubble-card::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 8px 8px 0;
+            border-style: solid;
+            border-color: rgba(6, 35, 67, 0.95) transparent;
+            display: block;
+            width: 0;
+            z-index: 10;
+        }
+        .quote-author-sig {
+            display: block;
+            margin-top: 18px;
+            color: var(--sky-blue);
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+        }
+        .slider-btn {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-color);
+            color: var(--navy-deep);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+            z-index: 20;
+        }
+        .slider-btn:hover {
+            background: #ffffff;
+            color: var(--sky-blue);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transform: translateY(-50%) scale(1.05);
+        }
+        .prev-btn {
+            left: -10px;
+        }
+        .next-btn {
+            right: -10px;
+        }
+
+        /* --- 12. SPLIT LAYOUT FOOTER BASE --- */
+        .footer-base {
+            background-color: var(--sky-blue);
+            color: #ffffff;
+            padding: 40px 6%;
+        }
+        .footer-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .footer-left-brand-block {
+            max-width: 450px;
+        }
+        .footer-logo-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-brand-blurb {
+            font-size: 12px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+        .footer-right-cta-block {
+            text-align: right;
+        }
+        .footer-right-cta-block h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+        .footer-right-cta-block h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .footer-right-cta-block .btn {
+            padding: 10px 22px;
+            font-size: 13px;
+        }
+
+        /* --- NEW STYLES: LOGO MARQUEE --- */
+        .logo-marquee-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 30px 0;
+            margin-bottom: 20px;
+            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+        }
+        .logo-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scrollMarquee 25s linear infinite;
+        }
+        .logo-marquee-track:hover {
+            animation-play-state: paused;
+        }
+        .logo-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            height: 68px;
+            width: 180px;
+            margin: 0 10px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .logo-card img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            filter: none;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+        .logo-card img:hover {
+            opacity: 1;
+            transform: scale(1.03);
+        }
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- NEW STYLES: CARE & COMFORT --- */
+        .care-comfort-section {
+            position: relative;
+            overflow: hidden;
+            padding: 65px 6%;
+            background-image: url('https://d9hhrg4mnvzow.cloudfront.net/hucenters.com/recovery/1ldhvuh-adobestock-522928616_11hc0zl000000000000000.jpeg');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .care-comfort-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.6);
+            z-index: 1;
+        }
+        .care-comfort-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .care-comfort-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .care-comfort-label {
+            font-size: 12px;
+            color: var(--sky-blue);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .care-comfort-header h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .care-comfort-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+        .care-comfort-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .care-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--sky-blue);
+        }
+        .care-card:last-child {
+            border-top-color: var(--lime-green);
+        }
+        .care-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .comfort-checklist {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .comfort-checklist li {
+            font-size: 13.5px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+        .comfort-checklist li span {
+            color: var(--lime-green);
+            font-weight: 950;
+            font-size: 14px;
+        }
+
+        /* --- NEW STYLES: AMENITIES HIGHLIGHTS --- */
+        .amenities-highlights-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        .amenity-item {
+            background-color: var(--bg-light-grey);
+            padding: 20px 15px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .amenity-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background-color: var(--sky-blue-light);
+        }
+        .amenity-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .amenity-item h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 6px;
+        }
+        .amenity-item p {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 0;
+        }
+
+        /* --- NEW STYLES: THERAPY CARDS --- */
+        .therapy-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        .therapy-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--lime-green);
+            padding: 15px 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .therapy-card:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        .therapy-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        .therapy-card p {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.4;
+            margin-bottom: 0 !important;
+        }
+
+        /* --- NEW STYLES: DUAL DIAGNOSIS CONDITIONS --- */
+        .conditions-section {
+            position: relative;
+            min-height: 400px;
+            overflow: hidden;
+            padding: 70px 6%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=1920&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .conditions-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(4, 25, 49, 0.9), rgba(4, 25, 49, 0.82));
+            z-index: 1;
+        }
+        .conditions-container {
+            position: relative;
+            z-index: 2;
+            max-width: 980px;
+            width: 100%;
+        }
+        .conditions-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 35px;
+            line-height: 1.2;
+        }
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            text-align: left;
+        }
+        .condition-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            transition: transform 0.4s ease, background 0.3s ease;
+        }
+        .condition-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .condition-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+        .condition-card p {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        @media (max-width: 720px) {
+            .conditions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- NEW STYLES: BOTTOM PARALLAX CTA --- */
+        .bottom-parallax-cta {
+            position: relative;
+            min-height: 380px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 6%;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1500&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .bottom-parallax-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 25, 49, 0.85);
+            z-index: 1;
+        }
+        .bottom-cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            color: #ffffff;
+        }
+        .bottom-cta-label {
+            font-size: 12px;
+            color: var(--lime-green);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .bottom-cta-content h2 {
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .bottom-cta-content p {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .bottom-cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .bottom-cta-actions .btn {
+            padding: 14px 28px;
+            font-size: 15px;
+        }
+
+        /* --- SCROLL REVEAL STYLES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-45px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(45px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- STICKY FOOTER BAR --- */
+        .sticky-footer-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #ffffff;
+            box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            z-index: 9999;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .sticky-footer-bar.visible {
+            transform: translateY(0);
+        }
+        .sticky-footer-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .sticky-footer-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #10b981; /* Emerald green */
+            border-radius: 50%;
+            display: inline-block;
+            animation: stickyDotPulse 1.8s infinite ease-in-out;
+        }
+        @keyframes stickyDotPulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        .sticky-footer-right .btn-orange {
+            background-color: var(--navy-deep);
+            color: #ffffff;
+            font-weight: 800;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(4, 25, 49, 0.25);
+            transition: all 0.2s ease-in-out;
+            border: none;
+        }
+        .sticky-footer-right .btn-orange:hover {
+            background-color: #062848;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(4, 25, 49, 0.35);
+        }
+
+        /* --- RESPONSIVE ADAPTATION STYLES (MEDIA QUERIES) --- */
+        @media (max-width: 1024px) {
+            .matrix-grid-4x4 { grid-template-columns: repeat(2, 1fr); }
+            .therapies-split-block { flex-direction: column; }
+            .therapies-right-graphic { height: 300px; }
+            .hero-inner-card { grid-template-columns: 1fr 380px; gap: 28px; }
+            /* Hide tagline so buttons don't get crowded */
+            .nav-tagline { display: none; }
+            .nav-divider { display: none; }
+        }
+        @media (max-width: 900px) {
+            .hero-inner-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            /* Center checklist items at this breakpoint */
+            .hero-left {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-checklist li {
+                justify-content: center;
+            }
+            .hero-action-row {
+                justify-content: center;
+            }
+            .hero-footer-link {
+                text-align: center;
+            }
+            .hero-form-card { max-width: 520px; margin: 0 auto; width: 100%; }
+            .hero-left h1 { font-size: 30px; }
+            .hero-parallax-container { padding: 130px 5% 50px 5%; }
+            /* Overlay stronger on mobile since image is less visible */
+            .hero-parallax-container::before {
+                background: rgba(4, 25, 49, 0.78);
+            }
+            .amenities-highlights-row { grid-template-columns: repeat(3, 1fr); }
+            .program-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            /* Navbar: stays single row, logo left, buttons right */
+            .navbar { padding: 0 4%; height: 72px; }
+            .nav-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: nowrap;
+            }
+            .nav-tagline { display: none; }
+            .nav-divider { display: none; }
+            .brand-logo-img { height: 44px; }
+            .nav-btn-outline { font-size: 11.5px; padding: 8px 14px; }
+            .nav-btn-solid { font-size: 11.5px; padding: 8px 14px; }
+            .nav-actions { gap: 8px; flex-shrink: 0; }
+
+            /* Sticky footer responsive */
+            .sticky-footer-bar {
+                padding: 0 5%;
+                height: 64px;
+            }
+            .sticky-footer-left {
+                font-size: 13.5px;
+            }
+            .sticky-footer-right .btn-orange {
+                padding: 10px 20px;
+                font-size: 13.5px;
+            }
+
+            /* Hero */
+            .hero-parallax-container { min-height: auto; padding: 120px 4% 40px 4%; }
+            .hero-left h1 { font-size: 26px; }
+            .hero-pretitle { font-size: 11px; }
+            .hero-checklist li { font-size: 13px; }
+
+            /* Signature Programs responsive grid */
+            .program-grid { grid-template-columns: 1fr; gap: 20px; }
+
+            /* Image strips */
+            .horizontal-strip, .lower-ribbon-grid {
+                grid-template-columns: repeat(2, 1fr);
+                height: auto;
+            }
+            .horizontal-strip div, .lower-ribbon-grid div { height: 140px; }
+
+            /* About / Services / Care & Comfort */
+            .about-us-section { padding: 40px 5%; }
+            .about-cta-group .btn { width: 100%; max-width: 280px; text-align: center; }
+            .services-accordion-section { padding: 40px 5%; }
+            .services-accordion-section h2 { font-size: 20px; }
+            .care-comfort-section { padding: 45px 5%; }
+            .care-comfort-grid { grid-template-columns: 1fr; gap: 20px; }
+
+            /* Gallery */
+            .gallery-header-container { flex-direction: column; align-items: flex-start; }
+            .gallery-desc-right { max-width: 100%; }
+            .gallery-title h2 { font-size: 24px; }
+            .modern-gallery-section { padding: 40px 4%; }
+            .matrix-grid-4x4 { grid-template-columns: repeat(2, 1fr); }
+            .matrix-cell-photo { height: 130px; }
+            .amenities-highlights-row { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+            /* Therapies */
+            .therapy-cards-grid { grid-template-columns: 1fr; }
+            .therapies-left-content { padding: 40px 5%; }
+
+            /* Testimonials slider responsive styles */
+            .testimonials-section { padding: 40px 4%; }
+            .testimonials-section h2 { font-size: 22px; }
+            .testimonial-slide {
+                flex: 0 0 calc(50% - 12px);
+            }
+            .quote-bubble-card {
+                min-height: 250px;
+            }
+
+            /* Footer */
+            .footer-container { flex-direction: column; text-align: center; gap: 20px; }
+            .footer-right-cta-block { text-align: center; }
+            .footer-left-brand-block { max-width: 100%; }
+
+            /* Bottom Parallax */
+            .bottom-parallax-cta h2 { font-size: 26px; }
+
+            /* Native fixed parallax mobile fallback */
+            .hero-parallax-container,
+            .about-us-section,
+            .care-comfort-section,
+            .conditions-section,
+            .testimonials-section,
+            .bottom-parallax-cta {
+                background-attachment: scroll !important;
+            }
+        }
+        @media (max-width: 480px) {
+            /* Hero centering on small mobile */
+            .hero-left h1 { font-size: 22px; text-align: center; }
+            .hero-checklist li { justify-content: center; }
+            .hero-action-row { justify-content: center; }
+            .hero-action-row .btn { width: 100%; text-align: center; justify-content: center; }
+            .hero-footer-link { text-align: center; }
+
+            /* Hero container: prevent any child overflow */
+            .hero-parallax-container { overflow-x: hidden; }
+            .hero-inner-card { min-width: 0; width: 100%; }
+
+            /* Form card — prevent overflow on tiny screens */
+            .hero-form-card {
+                padding: 18px 14px;
+                width: 100%;
+                box-sizing: border-box;
+                max-width: 100%;
+                min-width: 0;
+            }
+            .form-row-2col { grid-template-columns: 1fr; }
+            .hero-form-card input, .hero-form-card select {
+                box-sizing: border-box;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            /* Navbar small mobile: TWO ROWS — logo centered top, buttons centered bottom */
+            .navbar { height: auto; padding: 10px 4% 10px 4%; }
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                flex-wrap: nowrap;
+            }
+            .nav-center-brand { justify-content: center; }
+            .brand-logo-img { height: 38px; }
+            .nav-tagline { display: none; }
+            .nav-divider { display: none; }
+            .nav-actions {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+            }
+            .nav-btn-outline { font-size: 11px; padding: 8px 16px; }
+            .nav-btn-solid { font-size: 11px; padding: 8px 16px; }
+
+            /* Sticky footer responsive small mobile */
+            .sticky-footer-bar { padding: 0 16px; height: 58px; }
+            .sticky-footer-left { font-size: 12px; gap: 6px; }
+            .sticky-footer-right .btn-orange { padding: 8px 14px; font-size: 12px; }
+
+            .horizontal-strip, .lower-ribbon-grid { grid-template-columns: 1fr 1fr; }
+            .horizontal-strip div, .lower-ribbon-grid div { height: 110px; }
+            .matrix-grid-4x4 { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+            .matrix-cell-photo { height: 100px; }
+            .about-cta-group { flex-direction: column; align-items: center; }
+            .insurance-section { padding: 36px 4%; }
+            .insurance-section h2 { font-size: 22px; }
+            .amenities-highlights-row { grid-template-columns: 1fr; }
+            /* Hero padding: two-row navbar is ~130px tall on mobile, add buffer */
+            .hero-parallax-container { padding: 165px 4% 30px 4% !important; }
+        }
+        
+        @media (max-width: 600px) {
+            .testimonial-slide {
+                flex: 0 0 100%;
+            }
+            .testimonials-slider-wrapper {
+                padding: 0 20px;
+            }
+            .slider-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            .prev-btn { left: -5px; }
+            .next-btn { right: -5px; }
+            .quote-bubble-card {
+                min-height: auto;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <!-- Logo Left -->
+            <a href="#" class="nav-center-brand">
+                <img src="https://help.oceanhillsrecovery.com/wp-content/uploads/2025/10/Side-By-Side-Logo.png" alt="Ocean Hills Recovery" class="brand-logo-img">
+            </a>
+
+            <!-- Divider -->
+            <span class="nav-divider"></span>
+
+            <!-- Center Tagline -->
+            <p class="nav-tagline">Confidential &bull; Same Day Admissions &bull; 24/7</p>
+
+            <!-- Right: Action Buttons -->
+            <nav class="nav-actions">
+                <a href="#verify" class="nav-btn-outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 13px; height: 13px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Verify Insurance
+                </a>
+                <a href="tel:8664319941" class="nav-btn-solid">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 13px; height: 13px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    (866) 431-9941
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-parallax-container">
+        <div class="hero-inner-card">
+            <!-- LEFT: Headline + checklist + CTA -->
+            <div class="hero-left">
+                <h1>5-Star Rehabs for Drug<br>&amp; Alcohol Addiction<br><span>Locations Near You</span></h1>
+                <ul class="hero-checklist">
+                    <li>DETOX • REHAB • OUTPATIENT • VIRTUAL</li>
+                    <li>HIGHEST SUCCESS RATE IN NEW JERSEY</li>
+                    <li>FREE CONFIDENTIAL INSURANCE CHECK</li>
+                    <li>DEVICES ALLOWED • LUXURY FACILITIES</li>
+                    <li>SAME DAY TREATMENT AVAILABLE NOW</li>
+                    <li>ACCREDITED BY THE JOINT COMMISSION</li>
+                </ul>
+                <div class="hero-action-row">
+                    <a href="tel:8664319941" class="btn btn-lime">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        CALL NOW (866) 431-9941
+                    </a>
+                </div>
+                <span class="hero-footer-link">24/7 ADMISSIONS LINE CALL NOW</span>
+            </div>
+
+            <!-- RIGHT: Insurance Verification Form -->
+            <div class="hero-form-card" id="verify">
+                <h3>Enter Patient Information Below</h3>
+                <div class="form-row-2col">
+                    <input type="text" placeholder="Client First Name *">
+                    <input type="text" placeholder="Client Last Name *">
+                </div>
+                <div class="form-row-2col">
+                    <input type="tel" placeholder="Phone Number *">
+                    <input type="text" placeholder="Client Date of Birth *">
+                </div>
+                <div class="form-row-2col">
+                    <input type="text" placeholder="Insurance Provider *">
+                    <input type="text" placeholder="Policy Number / ID *">
+                </div>
+                <div class="form-radio-row">
+                    <span>Looking for help for...</span>
+                    <label><input type="radio" name="helpfor" checked> Myself</label>
+                    <label><input type="radio" name="helpfor"> A Loved One</label>
+                </div>
+                <div class="form-consent-row">
+                    <input type="checkbox">
+                    <p>* I request and consent to the office of HealingUS Centers communicating with me by phone call. I understand that I may revoke my consent at any time by contacting the office of HealingUS Centers.</p>
+                </div>
+                <button class="btn-verify-now">Verify Insurance Now</button>
+                <p class="instant-verify-text">⚡ Instant Insurance Verification</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="insurance-section reveal">
+        <h2>Your Insurance May Cover <span style="color: var(--sky-blue);">100% of the Cost</span> of Our High-Quality Treatment Programs</h2>
+        <div class="separator-line"></div>
+        <p class="insurance-tagline">We are in-network with multiple insurance providers for treatment you deserve!</p>
+        
+        <div class="logo-marquee-container">
+            <div class="logo-marquee-track">
+                <!-- Group 1 -->
+                <div class="logo-card"><img src="https://hucenters.vercel.app/acaaf0d6-8a780844-e25a-4bb5-8eb5-276d45b8c0a5_105j01m000000000000028%20(1).png" alt="Empire BlueCross BlueShield" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/ec4682bd-nyship-logo_105c024000000000000028.png" alt="NYSHIP" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/1104iul-gray-anthem_104600o000000000000028.png" alt="Anthem" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/3fd29d82-ins-logo-bluecross%20(1).svg" alt="BlueCross BlueShield" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/p7k3pq-gray-aetna_103w00q000000000000028.png" alt="Aetna" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/1bcje94-gray-cigna_104601h000000000000028.png" alt="Cigna" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/ujcbo2-gray-umr_103401o000000000000028.png" alt="UMR" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/19tdaxf-gray-highmark_104v016000000000000028.png" alt="Highmark" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/1lxge6b-gray-united-healthcare_104601b000000000000028.png" alt="UnitedHealthcare" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/singd7-gray-horizon_103n01n000000000000028.png" alt="Horizon" loading="lazy"></div>
+                
+                <!-- Group 2 -->
+                <div class="logo-card"><img src="https://hucenters.vercel.app/acaaf0d6-8a780844-e25a-4bb5-8eb5-276d45b8c0a5_105j01m000000000000028%20(1).png" alt="Empire BlueCross BlueShield" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/ec4682bd-nyship-logo_105c024000000000000028.png" alt="NYSHIP" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/1104iul-gray-anthem_104600o000000000000028.png" alt="Anthem" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/3fd29d82-ins-logo-bluecross%20(1).svg" alt="BlueCross BlueShield" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/p7k3pq-gray-aetna_103w00q000000000000028.png" alt="Aetna" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/1bcje94-gray-cigna_104601h000000000000028.png" alt="Cigna" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/ujcbo2-gray-umr_103401o000000000000028.png" alt="UMR" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/19tdaxf-gray-highmark_104v016000000000000028.png" alt="Highmark" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/1lxge6b-gray-united-healthcare_104601b000000000000028.png" alt="UnitedHealthcare" loading="lazy"></div>
+                <div class="logo-card"><img src="https://hucenters.vercel.app/singd7-gray-horizon_103n01n000000000000028.png" alt="Horizon" loading="lazy"></div>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <a href="#verify" class="btn-instant-verify">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; margin-right: 10px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                INSTANT INSURANCE VERIFICATION
+            </a>
+        </div>
+    </section>
+
+    <section class="horizontal-strip">
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80')"></div>
+    </section>
+
+    <section class="about-us-section">
+        <div class="about-us-content reveal">
+            <div class="about-us-label">MORE ABOUT US</div>
+            <p>At HealingUS Centers, we are dedicated to helping you take control of your life through a <strong>personalized healing approach & compassionate care</strong> model in drug and alcohol rehab and detox. We offer a range of evidence-based addiction treatment services at our modern facilities to support your recovery journey and help you build a healthy, fulfilling life free from substance use.</p>
+            <div class="about-cta-group">
+                <a href="#verify" class="btn btn-lime">Help For Myself</a>
+                <a href="#verify" class="btn btn-lime">Help For A Loved One</a>
+            </div>
+            <div class="badge-row">
+                <div class="badge-placeholder-circle">5-Star<br>Rating</div>
+                <div class="badge-placeholder-circle">Top<br>Rated NJ</div>
+                <div class="badge-placeholder-circle">Joint<br>Commission</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="programs-section reveal" id="programs">
+        <div class="section-label">Signature Programs</div>
+        <h2>The BEST Rehab Centers Near You!</h2>
+        <p class="section-subtitle">Nationally Recognized For Providing Top-Tier Substance Use &amp; Mental Health Treatment</p>
+        
+        <div class="program-grid">
+            <article class="program-card">
+                <div class="program-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22c4.97 0 9-3.58 9-8 0-3.5-2.5-6.5-5-9-1.8-1.8-4-4-4-4S9.8 4.2 8 6c-2.5 2.5-5 5.5-5 9 0 4.42 4.03 8 9 8z"/><path d="M12 18a4 4 0 0 0 4-4"/></svg>
+                </div>
+                <h3>Drug &amp; Alcohol Detox</h3>
+                <p>Begin your healing in a safe, structured environment with 24/7 medical supervision and emotional support.</p>
+                <a href="#verify" class="program-card-link">Learn more &rarr;</a>
+            </article>
+
+            <article class="program-card">
+                <div class="program-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 21v-6h6v6"/></svg>
+                </div>
+                <h3>Inpatient Rehab</h3>
+                <p>Experience 24/7 personalized care in a tranquil, home-like environment with luxury amenities that promote healing.</p>
+                <a href="#verify" class="program-card-link">Learn more &rarr;</a>
+            </article>
+
+            <article class="program-card">
+                <div class="program-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16"/></svg>
+                </div>
+                <h3>Partial Hospitalization Program (PHP)</h3>
+                <p>Balance therapy and life responsibilities with a structured, flexible program tailored to your schedule.</p>
+                <a href="#verify" class="program-card-link">Learn more &rarr;</a>
+            </article>
+
+            <article class="program-card">
+                <div class="program-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Outpatient Rehab</h3>
+                <p>Continue building your recovery with expert guidance and supportive therapies for long-term success.</p>
+                <a href="#verify" class="program-card-link">Learn more &rarr;</a>
+            </article>
+
+            <article class="program-card">
+                <div class="program-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </div>
+                <h3>Intensive Outpatient Program (IOP)</h3>
+                <p>Maintain your progress with evidence-based care that fits seamlessly into your daily life.</p>
+                <a href="#verify" class="program-card-link">Learn more &rarr;</a>
+            </article>
+
+            <article class="program-card">
+                <div class="program-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/><path d="M2 21h20"/></svg>
+                </div>
+                <h3>Supportive Housing</h3>
+                <p>Enjoy the perfect mix of structure and comfort in our luxury supportive housing facilities, where you can focus on your recovery with peace of mind.</p>
+                <a href="#verify" class="program-card-link">Learn more &rarr;</a>
+            </article>
+        </div>
+
+        <a href="tel:8664319941" class="btn btn-lime">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            CALL NOW (866) 431-9941
+        </a>
+    </section>
+
+    <!-- NEW SECTION: Care & Comfort Checklist -->
+    <section class="care-comfort-section">
+        <div class="care-comfort-container reveal">
+            <div class="care-comfort-header">
+                <span class="care-comfort-label">CORE STANDARDS &amp; AMENITIES</span>
+                <h2>Comprehensive Clinical Care &amp; Premium Comfort</h2>
+                <p>We combine nationally recognized clinical excellence with premium accommodations to support your healing in a safe, luxury environment.</p>
+            </div>
+            
+            <div class="care-comfort-grid">
+                <!-- Column 1: Treatment and Care -->
+                <div class="care-card reveal-left">
+                    <h3>Treatment and Care</h3>
+                    <ul class="comfort-checklist">
+                        <li><span>✓</span> All Facilities Are Private</li>
+                        <li><span>✓</span> Inpatient • Outpatient • Virtual</li>
+                        <li><span>✓</span> Expert Medical Care</li>
+                        <li><span>✓</span> Dual Diagnosis</li>
+                        <li><span>✓</span> Highest Success Rate</li>
+                        <li><span>✓</span> Expert Clinical • Medical Staff</li>
+                        <li><span>✓</span> CBT / DBT / EMDR Therapies</li>
+                        <li><span>✓</span> Individualized Therapy / Group Therapy</li>
+                        <li><span>✓</span> Relapse Prevention / Aftercare Planning</li>
+                        <li><span>✓</span> Family Program</li>
+                        <li><span>✓</span> Help With Legal Issues</li>
+                        <li><span>✓</span> FMLA / Short-Term Disability From Work</li>
+                        <li><span>✓</span> 7 | 14 | 30 | 60 | 90+ Day Programs</li>
+                        <li><span>✓</span> Spravato® (Esketamine) Treatment</li>
+                    </ul>
+                </div>
+                
+                <!-- Column 2: Comfort and Support -->
+                <div class="care-card reveal-right">
+                    <h3>Comfort and Support</h3>
+                    <ul class="comfort-checklist">
+                        <li><span>✓</span> 5-Star Accommodations</li>
+                        <li><span>✓</span> High-Quality Catered Meals</li>
+                        <li><span>✓</span> Massage / Yoga</li>
+                        <li><span>✓</span> Fitness Center</li>
+                        <li><span>✓</span> Travel Assistance</li>
+                        <li><span>✓</span> Private &amp; Semi-Private Rooms</li>
+                        <li><span>✓</span> Smart TVs in Every Room</li>
+                        <li><span>✓</span> Weekend Outings</li>
+                        <li><span>✓</span> Phone, Tablet, Laptop Access</li>
+                        <li><span>✓</span> MAT Available</li>
+                        <li><span>✓</span> Nutrition &amp; Physical Health</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="modern-gallery-section reveal">
+        <div class="gallery-header-container">
+            <div class="gallery-title">
+                <h2>Luxury <span>Amenities</span> Designed to<br>Support Your <span class="underline-text">Healing</span></h2>
+            </div>
+            <div class="gallery-desc-right">
+                Every detail of our facilities reflects our commitment to excellence: private rooms, gourmet meals, fitness centers, serene outdoor areas, and personalized concierge services designed to make your recovery journey seamless and stress-free.
+                <a href="#verify" style="color: var(--sky-blue); font-weight: 700; text-decoration: none; display: block; margin-top: 10px; text-transform: uppercase;">→ Verify Insurance Now</a>
+            </div>
+        </div>
+
+        <!-- NEW ROW: Amenities Highlights -->
+        <div class="amenities-highlights-row reveal">
+            <div class="amenity-item">
+                <span class="amenity-icon">🛏️</span>
+                <h5>Private Rooms</h5>
+                <p>Spacious, serene rooms designed for peace & privacy.</p>
+            </div>
+            <div class="amenity-item">
+                <span class="amenity-icon">🍳</span>
+                <h5>Gourmet Meals</h5>
+                <p>Chef-prepared meals crafted to support nutritional needs.</p>
+            </div>
+            <div class="amenity-item">
+                <span class="amenity-icon">🏋️</span>
+                <h5>Fitness Center</h5>
+                <p>State-of-the-art spaces for active physical wellness.</p>
+            </div>
+            <div class="amenity-item">
+                <span class="amenity-icon">🍃</span>
+                <h5>Outdoor Areas</h5>
+                <p>Serene outdoor environments perfect for reflection.</p>
+            </div>
+            <div class="amenity-item">
+                <span class="amenity-icon">🛎️</span>
+                <h5>Concierge Service</h5>
+                <p>Personalized care ensuring a seamless, stress-free stay.</p>
+            </div>
+        </div>
+        
+        <div class="matrix-grid-4x4">
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=300&q=80')"></div>
+        </div>
+    </section>
+
+    <section class="therapies-split-block reveal">
+        <div class="therapies-left-content reveal-left">
+            <div class="tag-label">THERAPEUTIC SOLUTIONS</div>
+            <h2>Innovative <span>Evidence-Based</span> Therapies</h2>
+            <p>At HealingUS Centers, we understand that the goal of rehab and dual diagnosis treatment is to help individuals reclaim their natural quality of life. Our comprehensive treatment programs are designed to support you in your journey toward sobriety and mental wellness and help you achieve balance and fulfillment in your daily life.</p>
+            <p>Our treatment programs are designed to teach people how to lead fulfilling lives through the use of a multidisciplinary approach to treatment including:</p>
+            
+            <div class="therapy-cards-grid">
+                <div class="therapy-card">
+                    <h4>CBT (Cognitive Behavioral Therapy)</h4>
+                    <p>Transform negative thought patterns and behaviors with evidence-based techniques.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>DBT (Dialectical Behavior Therapy)</h4>
+                    <p>Proven strategies to manage emotions, reduce conflict, and build a life worth living.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>Individual Counseling</h4>
+                    <p>One-on-one sessions focused on uncovering personal challenges and creating a clear path to healing.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>Group Therapy</h4>
+                    <p>Build meaningful connections and share growth in a supportive, intimate setting.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>Family Therapy</h4>
+                    <p>Strengthen relationships and develop lasting support systems for sustained recovery.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>Medication-Assisted Treatment (MAT)</h4>
+                    <p>A comprehensive approach blending medication and therapy for effective, long-term outcomes.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>EMDR (Eye Movement Desensitization)</h4>
+                    <p>Address and heal past trauma through specialized, proven therapy techniques.</p>
+                </div>
+                <div class="therapy-card">
+                    <h4>Life-Skills Training</h4>
+                    <p>Equip yourself with practical tools to confidently navigate everyday challenges.</p>
+                </div>
+            </div>
+
+            <a href="tel:8664319941" class="btn btn-lime">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                Call Now (866) 431-9941
+            </a>
+        </div>
+        <div class="therapies-right-graphic reveal-right"></div>
+    </section>
+
+    <section class="conditions-section" id="conditions">
+        <div class="conditions-container reveal">
+            <h2>High-Quality Substance Use &amp;<br>Mental Health Treatment</h2>
+            <div class="conditions-grid">
+                <div class="condition-card reveal-left">
+                    <h3>Drug &amp; Alcohol Addiction</h3>
+                    <p>HealingUS Centers has been a haven for healing and recovery for over a decade. Today, we offer treatment for all types of substance use, including alcohol, heroin, opioids, and benzodiazepines.</p>
+                </div>
+                <div class="condition-card reveal-right">
+                    <h3>Co-Occurring Mental Health Conditions</h3>
+                    <p>Our mental health programs are designed to support individuals facing conditions such as eating disorders, schizophrenia, depression, anxiety, PTSD, and bipolar disorder.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="testimonials-content reveal">
+            <h2>"This place saved my life..."</h2>
+            <div class="testimonials-slider-wrapper">
+                <button class="slider-btn prev-btn" aria-label="Previous Slide">&lt;</button>
+                <div class="testimonials-slider-container">
+                    <div class="testimonials-slider-track">
+                        <!-- Slide 1 -->
+                        <div class="testimonial-slide">
+                            <div class="quote-bubble-card">
+                                "I give you guys my word when I say they help a lot with recovery, they make you feel at home and welcome. They actually care about you and want you to do better for your life. It was a great experience and I told multiple people about it so they can get their lives back on track like I did! I recommend this place to anyone that needs help with their addiction and mental illness — it really helped me!"
+                            </div>
+                            <div class="quote-author-sig">Sean R.</div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="testimonial-slide">
+                            <div class="quote-bubble-card">
+                                "I was looking in every way to get off medication. I've been on it for many years. Getting through it with the help they gave me, I got through it. After treatment the 10 days was like a vacation! There are no complaints. The staff truly went out of their way to ensure I was comfortable throughout my entire stay. I am forever grateful!"
+                            </div>
+                            <div class="quote-author-sig">Roberto B.</div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="testimonial-slide">
+                            <div class="quote-bubble-card">
+                                "The staff was incredible — they really went out of their way for their patients. Always remained professional and made the entire experience very warm and comfortable. The facilities are beautiful and the programs really work. If not for having to leave, I would have stayed longer. The total experience was 10/10."
+                            </div>
+                            <div class="quote-author-sig">Danny V.</div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="testimonial-slide">
+                            <div class="quote-bubble-card">
+                                "Ocean Hills provided me with a solid foundation to build upon when I transitioned into a 3 month IOP program immediately following. As with any program, you get out of it what you put into it. I was at a point where I desperately needed change, and the staff did a great job providing me with the tools in order to be successful."
+                            </div>
+                            <div class="quote-author-sig">Todd H.</div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="testimonial-slide">
+                            <div class="quote-bubble-card">
+                                "My experience at Ocean Hills recovery was life-changing. The knowledge of their staff, counselors, doctors etc. Saved my life !!!!! truly believe this!!! Like most of us, I wasn't the best of clients. I didn't go in there on a winning streak, in fact, quite opposite. I am happy to say they never gave up on me, and I am forever grateful! Thank you Ocean Hills!"
+                            </div>
+                            <div class="quote-author-sig">Teddy J.</div>
+                        </div>
+                        <!-- Slide 6 -->
+                        <div class="testimonial-slide">
+                            <div class="quote-bubble-card">
+                                "I was coming to next step to get off of methadone. The detox team did a good job of getting me through the withdrawal. I give a shout out to Scott for doing great groups and Inez for helping me get the help I needed after treatment. The 30 days was like a vacation I have no complaints."
+                            </div>
+                            <div class="quote-author-sig">Roteriiio B.</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn next-btn" aria-label="Next Slide">&gt;</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="lower-ribbon-grid">
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80')"></div>
+    </section>
+
+    <!-- NEW SECTION: Bottom Parallax CTA Section (Replaces Lead Engine Section) -->
+    <section class="bottom-parallax-cta">
+        <div class="bottom-cta-content reveal">
+            <span class="bottom-cta-label">Your Path to Healing Starts Here</span>
+            <h2>Take the First Step to a Better Life Today</h2>
+            <p>Our team of compassionate admissions specialists is available 24/7 to verify your insurance and guide you through the recovery process. No obligation. 100% confidential.</p>
+            <div class="bottom-cta-actions">
+                <a href="tel:8664319941" class="btn btn-lime">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    Call Now: (866) 431-9941
+                </a>
+                <a href="#verify" class="btn btn-outline-lime" style="border-color: #ffffff; color: #ffffff;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Verify Your Insurance
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-base" id="site-footer">
+        <div class="footer-container">
+            <div class="footer-left-brand-block">
+                <div class="footer-logo-title">
+                    <svg viewBox="0 0 48 48" width="32" height="32" style="color: #ffffff; flex-shrink: 0;">
+                        <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M24 13c-3.2-4-9-2.6-9 2.3 0 4.2 5.7 7.8 9 10.4 3.3-2.6 9-6.2 9-10.4 0-4.9-5.8-6.3-9-2.3z" fill="currentColor"/>
+                        <path d="M14 30h6l2-4 3 8 2.5-5 1.5 1.5H34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>HealingUS<sup>®</sup> Centers</span>
+                </div>
+                <p class="footer-brand-blurb">At HealingUS Centers, we are dedicated to providing life-changing treatment for alcohol and substance abuse. We are here to support your recovery journey every step of the way.</p>
+            </div>
+            <div class="footer-right-cta-block">
+                <h4>Are You Or A Loved One Struggling?</h4>
+                <h3>Don't Wait To Receive Help</h3>
+                <p style="font-size: 11px; opacity: 0.8; margin-bottom: 10px;">24/7 Help | No Obligation | 100% Confidential</p>
+                    <a href="tel:8664319941" class="btn btn-lime">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        Call (866) 431-9941
+                    </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE/DESKTOP FOOTER BAR -->
+    <div class="sticky-footer-bar" id="sticky-footer">
+        <div class="sticky-footer-left">
+            <span class="sticky-footer-dot"></span>
+            <span>1 Bed Available — Call Now!</span>
+        </div>
+        <div class="sticky-footer-right">
+            <a href="tel:8665112592" class="btn-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                (866) 511-2592
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script>
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const currentNode = trigger.parentElement;
+                const isAlreadyActive = currentNode.classList.contains('active');
+
+                // Collapse all nodes, reset icons
+                document.querySelectorAll('.accordion-node').forEach(node => {
+                    node.classList.remove('active');
+                    const icon = node.querySelector('.accordion-icon');
+                    if (icon) icon.textContent = '+';
+                });
+
+                // Open clicked node if it wasn't already open
+                if (!isAlreadyActive) {
+                    currentNode.classList.add('active');
+                    const icon = trigger.querySelector('.accordion-icon');
+                    if (icon) icon.textContent = '−';
+                }
+            });
+        });
+
+        // Scroll Reveal Animations using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target); // Stop observing once animated
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Initialize Lenis smooth scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            touchMultiplier: 1.5
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Wire anchor links to Lenis scroll API for smooth page transitions
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#' || targetId === '') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    lenis.scrollTo(target, { offset: -30 });
+                }
+            });
+        });
+
+        // Sticky Footer scroll toggle — show after 300px, hide when site footer is visible
+        const stickyFooter = document.getElementById('sticky-footer');
+        const siteFooter = document.getElementById('site-footer');
+        if (stickyFooter) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY > 300;
+                const footerVisible = siteFooter
+                    ? siteFooter.getBoundingClientRect().top < window.innerHeight
+                    : false;
+
+                if (scrolled && !footerVisible) {
+                    stickyFooter.classList.add('visible');
+                } else {
+                    stickyFooter.classList.remove('visible');
+                }
+            }, { passive: true });
+        }
+
+        // Testimonials Slider Logic
+        const track = document.querySelector('.testimonials-slider-track');
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+
+        if (track && slides.length > 0) {
+            let currentIndex = 0;
+            let autoSlideInterval;
+            
+            function getSlidesPerView() {
+                const width = window.innerWidth;
+                if (width <= 600) return 1;
+                if (width <= 900) return 2;
+                return 3;
+            }
+
+            function updateSlider() {
+                const slidesPerView = getSlidesPerView();
+                const maxIndex = slides.length - slidesPerView;
+                
+                // Keep index within bounds
+                if (currentIndex > maxIndex) {
+                    currentIndex = 0; // Wrap around to start
+                } else if (currentIndex < 0) {
+                    currentIndex = maxIndex; // Wrap around to end
+                }
+
+                // Slide calculation: each slide width + gap
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                const gap = 24; // matches the CSS gap
+                const offset = currentIndex * (slideWidth + gap);
+                track.style.transform = `translateX(-${offset}px)`;
+            }
+
+            function nextSlide() {
+                currentIndex++;
+                updateSlider();
+            }
+
+            function prevSlide() {
+                currentIndex--;
+                updateSlider();
+            }
+
+            function startAutoSlide() {
+                stopAutoSlide();
+                autoSlideInterval = setInterval(nextSlide, 3000); // Move every 3 seconds
+            }
+
+            function stopAutoSlide() {
+                if (autoSlideInterval) {
+                    clearInterval(autoSlideInterval);
+                }
+            }
+
+            // Click handlers
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    startAutoSlide(); // reset timer
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    startAutoSlide(); // reset timer
+                });
+            }
+
+            // Pause auto-sliding on hover
+            const sliderWrapper = document.querySelector('.testimonials-slider-wrapper');
+            if (sliderWrapper) {
+                sliderWrapper.addEventListener('mouseenter', stopAutoSlide);
+                sliderWrapper.addEventListener('mouseleave', startAutoSlide);
+            }
+
+            // Window resize handler
+            window.addEventListener('resize', updateSlider);
+
+            // Initial call
+            updateSlider();
+            startAutoSlide();
+        }
+
+        // Navbar scroll effect
+        const mainNavbar = document.getElementById('main-navbar');
+        if (mainNavbar) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    mainNavbar.classList.add('scrolled');
+                } else {
+                    mainNavbar.classList.remove('scrolled');
+                }
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>

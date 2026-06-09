@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete High-Conversion Landing Page Template</title>
+    <style>
+        /* --- BRAND IDENTITY COLOR VARIABLE MATRIX --- */
+        :root {
+            --navy-deep: #062343;         /* Hero Overlay, Partners, Therapies, Form */
+            --navy-darker: #041931;       /* Extra deep navy sections */
+            --sky-blue: #1c8adb;          /* Service Accordion, Footer Base BG */
+            --sky-blue-light: #e6f4fc;    /* More About Us Section BG */
+            --lime-green: #89c53f;        /* Main Action Buttons & Highlights */
+            --lime-green-hover: #77b033;
+            --text-dark: #2b303a;
+            --text-muted: #666666;
+            --bg-light-grey: #f0f4f8;     /* Testimonials BG */
+            --border-color: #d1dbe5;
+        }
+
+        /* --- BASIC RESET & ARCHITECTURE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border-radius: 30px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            text-align: center;
+            border: none;
+        }
+        .btn-lime {
+            background-color: var(--lime-green);
+            color: #ffffff;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .btn-lime:hover {
+            background-color: var(--lime-green-hover);
+        }
+        .btn-sky {
+            background-color: var(--sky-blue);
+            color: #ffffff;
+        }
+        .btn-outline-lime {
+            border: 2px solid var(--lime-green);
+            color: var(--lime-green);
+            background: transparent;
+        }
+
+        /* --- 1. DOUBLE-UTILITY NAVIGATION BAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 6%;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+        .nav-left .btn, .nav-right .btn {
+            padding: 10px 18px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        .nav-center-brand {
+            text-align: center;
+        }
+        .brand-logo-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--sky-blue);
+            text-transform: uppercase;
+        }
+        .brand-logo-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        /* --- 2. PARALLAX HERO SECTION --- */
+        .hero-parallax-container {
+            position: relative;
+            height: 75vh;
+            min-height: 520px;
+            background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .hero-inner-card {
+            background-color: rgba(6, 35, 67, 0.92);
+            border-radius: 12px;
+            padding: 45px 40px;
+            max-width: 820px;
+            width: 100%;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+        .hero-pretitle {
+            font-size: 13px;
+            color: var(--lime-green);
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .hero-inner-card h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .hero-inner-card h1 span {
+            color: var(--lime-green);
+        }
+        .hero-inner-card p {
+            font-size: 15px;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .hero-action-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .hero-action-row .btn {
+            padding: 14px 28px;
+            font-size: 15px;
+        }
+        .hero-footer-link {
+            font-size: 13px;
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* --- 3. INSURANCE PARTNER NETWORK BANNER --- */
+        .insurance-section {
+            background-color: var(--navy-deep);
+            color: #ffffff;
+            padding: 50px 6%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .insurance-tagline {
+            font-size: 12px;
+            color: var(--lime-green);
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .insurance-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .insurance-section h2 span {
+            color: var(--lime-green);
+            font-style: italic;
+        }
+        .insurance-description {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        .partner-logo-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .partner-logo-item {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            opacity: 0.85;
+            color: #ffffff;
+        }
+        .insurance-section .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+        }
+        .insurance-subtext-link {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        /* --- 4. TOP HORIZONTAL IMAGE SHOWCASE STRIP --- */
+        .horizontal-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 220px;
+            width: 100%;
+        }
+        .strip-img-block {
+            background-size: cover;
+            background-position: center;
+            border-right: 3px solid #ffffff;
+        }
+        .strip-img-block:last-child { border-right: none; }
+
+        /* --- 5. "MORE ABOUT US" CONTENT AREA + BADGES --- */
+        .about-us-section {
+            background-color: var(--sky-blue-light);
+            padding: 60px 8%;
+            text-align: center;
+        }
+        .about-us-label {
+            font-size: 12px;
+            color: var(--sky-blue);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .about-us-section p {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            font-size: 17px;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        .about-us-section p strong {
+            color: var(--navy-deep);
+            font-style: italic;
+        }
+        .about-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .about-cta-group .btn {
+            padding: 12px 26px;
+            font-size: 14px;
+        }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+        .badge-placeholder-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #ffffff;
+            border: 2px dashed #b9cbd9;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #627d93;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        /* --- 6. TREATMENT SERVICES ACCORDION MODULE --- */
+        .services-accordion-section {
+            background-color: var(--sky-blue);
+            color: #ffffff;
+            padding: 60px 8%;
+            text-align: center;
+        }
+        .services-accordion-section .section-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        .services-accordion-section h2 {
+            font-size: 28px;
+            max-width: 800px;
+            margin: 0 auto 35px;
+            font-weight: 600;
+        }
+        .accordion-wrapper {
+            max-width: 850px;
+            margin: 0 auto 35px;
+            text-align: left;
+        }
+        .accordion-node {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .accordion-trigger {
+            padding: 18px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background-color: #ffffff;
+        }
+        .accordion-node.active .accordion-trigger {
+            border-bottom: 1px solid #edf2f7;
+            color: var(--sky-blue);
+        }
+        .accordion-body {
+            padding: 20px 24px;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            background-color: #fafbfc;
+            display: none;
+        }
+        .accordion-node.active .accordion-body {
+            display: block;
+        }
+        .services-accordion-section .btn {
+            padding: 14px 35px;
+            font-size: 15px;
+        }
+
+        /* --- 7. MODERN 4X4 PHOTO GALLERY GRID --- */
+        .modern-gallery-section {
+            padding: 60px 6%;
+            background-color: #ffffff;
+        }
+        .gallery-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .gallery-title h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--navy-deep);
+        }
+        .gallery-title h2 span:first-child { color: var(--lime-green); }
+        .gallery-title h2 span.underline-text { text-decoration: underline; }
+        .gallery-desc-right {
+            max-width: 450px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .gallery-desc-right a {
+            color: var(--lime-green);
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+            margin-top: 5px;
+        }
+        .matrix-grid-4x4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .matrix-cell-photo {
+            width: 100%;
+            height: 160px;
+            background-color: #e2e8f0;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            transition: transform 0.25s ease;
+        }
+        .matrix-cell-photo:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- 8. INNOVATIVE THERAPIES MODULE (SPLIT VIEW) --- */
+        .therapies-split-block {
+            display: flex;
+            width: 100%;
+            background-color: var(--navy-deep);
+            color: #ffffff;
+        }
+        .therapies-left-content {
+            flex: 1.2;
+            padding: 65px 6% 65px 8%;
+        }
+        .therapies-right-graphic {
+            flex: 0.8;
+            background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .therapies-left-content .tag-label {
+            font-size: 11px;
+            color: var(--sky-blue);
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .therapies-left-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .therapies-left-content h2 span { color: var(--lime-green); }
+        .therapies-left-content p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .bullets-dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+            margin-bottom: 35px;
+        }
+        .bullet-item {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f1f5f9;
+        }
+        .bullet-item::before {
+            content: "✓";
+            color: var(--lime-green);
+            font-weight: bold;
+        }
+        .therapies-left-content .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+        }
+
+        /* --- 9. CLIENT TESTIMONIAL QUOTE BUBBLES --- */
+        .testimonials-section {
+            background-color: var(--bg-light-grey);
+            padding: 60px 6%;
+            text-align: center;
+        }
+        .testimonials-section h2 {
+            font-size: 28px;
+            color: var(--navy-deep);
+            font-style: italic;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+        .quotes-container-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .quote-bubble-card {
+            background-color: var(--navy-deep);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            flex: 1;
+            min-width: 290px;
+            max-width: 360px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            font-size: 13.5px;
+            line-height: 1.6;
+            position: relative;
+        }
+        .quote-author-sig {
+            display: block;
+            margin-top: 20px;
+            color: var(--sky-blue);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* --- 10. LOWER HORIZONTAL IMAGE RIBBON --- */
+        .lower-ribbon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 180px;
+            width: 100%;
+            background-color: #ffffff;
+        }
+        .ribbon-img-cell {
+            background-size: cover;
+            background-position: center;
+            border-right: 2px solid #ffffff;
+        }
+        .ribbon-img-cell:last-child { border-right: none; }
+
+        /* --- 11. LEAD GENERATION CONVERSION ENGINE --- */
+        .lead-engine-section {
+            background-color: var(--navy-darker);
+            color: #ffffff;
+            padding: 65px 6%;
+            text-align: center;
+        }
+        .lead-engine-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .lead-engine-section h2 span { color: var(--lime-green); }
+        .lead-engine-section p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+        .lead-capture-form {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .form-control-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            font-size: 15px;
+            outline: none;
+        }
+        .form-control-input::placeholder {
+            color: #94a3b8;
+        }
+        .btn-submit-full {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        .lead-engine-section .bottom-phone-btn {
+            padding: 12px 28px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .lead-engine-subtext {
+            font-size: 12px;
+            color: var(--lime-green);
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 12. SPLIT LAYOUT FOOTER BASE --- */
+        .footer-base {
+            background-color: var(--sky-blue);
+            color: #ffffff;
+            padding: 40px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .footer-left-brand-block {
+            max-width: 450px;
+        }
+        .footer-logo-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-logo-icon-placeholder {
+            width: 28px;
+            height: 28px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        .footer-brand-blurb {
+            font-size: 12px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+        .footer-right-cta-block {
+            text-align: right;
+        }
+        .footer-right-cta-block h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+        .footer-right-cta-block h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .footer-right-cta-block .btn {
+            padding: 10px 22px;
+            font-size: 13px;
+        }
+
+        /* --- RESPONSIVE ADAPTATION STYLES (MEDIA QUERIES) --- */
+        @media (max-width: 1024px) {
+            .matrix-grid-4x4 { grid-template-columns: repeat(2, 1fr); }
+            .therapies-split-block { flex-direction: column; }
+            .therapies-right-graphic { height: 300px; }
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; text-align: center; }
+            .horizontal-strip, .lower-ribbon-grid { grid-template-columns: repeat(2, 1fr); height: auto; }
+            .horizontal-strip div, .lower-ribbon-grid div { height: 140px; }
+            .gallery-header-container { flex-direction: column; align-items: flex-start; }
+            .bullets-dual-column { grid-template-columns: 1fr; }
+            .footer-base { flex-direction: column; text-align: center; }
+            .footer-right-cta-block { text-align: center; }
+            .hero-inner-card h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#" class="btn btn-outline-lime">✓ Verify Your Insurance</a>
+        </div>
+        <div class="nav-center-brand">
+            <span class="brand-logo-title">Ocean Hills Recovery Inc.</span>
+            <span class="brand-logo-sub">Drug and Alcohol Treatment Center</span>
+        </div>
+        <div class="nav-right">
+            <a href="tel:8664319941" class="btn btn-lime">📞 Call Now: (866) 431-9941</a>
+        </div>
+    </header>
+
+    <section class="hero-parallax-container">
+        <div class="hero-inner-card">
+            <div class="hero-pretitle">FIND LASTING SOBRIETY</div>
+            <h1>Innovative Drug and Alcohol <span>Rehab Center</span></h1>
+            <p>Empower yourself to break free from addiction and reclaim your life with our trusted drug and alcohol rehab and detox programs. Through compassionate, evidence-based treatment and expert medical and clinical care, we guide you safely through every step of recovery.</p>
+            <div class="hero-action-row">
+                <a href="tel:8664319941" class="btn btn-lime">Call Now (866) 431-9941</a>
+                <a href="#" class="btn btn-sky">Tour Our Facility</a>
+            </div>
+            <a href="#" class="hero-footer-link">Covered By Insurance? Verify Insurance Now</a>
+        </div>
+    </section>
+
+    <section class="insurance-section">
+        <div class="insurance-tagline">DID YOU KNOW MOST PPO INSURANCE PLANS CAN COVER UP TO 100% OF THE COST?</div>
+        <h2>We Work With Most <span>Major Insurance Providers</span></h2>
+        <p class="insurance-description">Did you know that most major insurance may cover almost the entire cost of treatment? We accept most major PPO & POS insurance plans that cover out of network benefits. Contact us or verify your benefits today to learn more about your insurance coverage.</p>
+        <div class="partner-logo-row">
+            <div class="partner-logo-item">GEHA</div>
+            <div class="partner-logo-item">Humana</div>
+            <div class="partner-logo-item">Kaiser Permanente</div>
+            <div class="partner-logo-item">MetLife</div>
+            <div class="partner-logo-item">NYSHIP</div>
+            <div class="partner-logo-item">UMR</div>
+        </div>
+        <a href="#" class="btn btn-lime">Verify Your Insurance Now</a>
+        <a href="#" class="insurance-subtext-link">Fill Out the Form to Verify Your Benefits</a>
+    </section>
+
+    <section class="horizontal-strip">
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="strip-img-block" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80')"></div>
+    </section>
+
+    <section class="about-us-section">
+        <div class="about-us-label">MORE ABOUT US</div>
+        <p>At Ocean Hills Recovery, we are dedicated to helping you take control of your life through a <strong>personalized healing approach & compassionate care</strong> model in drug and alcohol rehab and detox. We offer a range of evidence-based addiction treatment services at our modern facilities to support your recovery journey and help you build a healthy, fulfilling life free from substance use.</p>
+        <div class="about-cta-group">
+            <a href="#" class="btn btn-lime">Help For Myself</a>
+            <a href="#" class="btn btn-lime">Help For A Loved One</a>
+        </div>
+        <div class="badge-row">
+            <div class="badge-placeholder-circle">5-Star<br>Rating</div>
+            <div class="badge-placeholder-circle">Est.<br>2011</div>
+            <div class="badge-placeholder-circle">As Seen<br>On TV</div>
+        </div>
+    </section>
+
+    <section class="services-accordion-section">
+        <div class="section-label">TREATMENT SERVICES</div>
+        <h2>At Ocean Hills Recovery, we have created a safe and supportive space where you can focus on overcoming addiction, building resilience, and reclaiming control of your life in lasting recovery.</h2>
+        
+        <div class="accordion-wrapper">
+            <div class="accordion-node active">
+                <div class="accordion-trigger"><span>− Residential Inpatient Treatment</span></div>
+                <div class="accordion-body">We offer a variety of residential inpatient programs for drug and alcohol rehab and detox, each designed to meet your unique needs and recovery goals. Our expert team provides 24/7 support in a structured environment, helping you heal physically, mentally, and emotionally while building the foundation for lasting sobriety.</div>
+            </div>
+            <div class="accordion-node">
+                <div class="accordion-trigger"><span>+ Intensive Outpatient Programs</span></div>
+                <div class="accordion-body">Flexible outpatient programs focused on continued clinical therapy and asset building while transitioning back into standard daily environments.</div>
+            </div>
+            <div class="accordion-node">
+                <div class="accordion-trigger"><span>+ Outpatient Programs</span></div>
+                <div class="accordion-body">Ongoing support meetings, group therapy ecosystems, and strategic guidance mechanisms customized to your workflow.</div>
+            </div>
+            <div class="accordion-node">
+                <div class="accordion-trigger"><span>+ Partial Care Programs</span></div>
+                <div class="accordion-body">High-intensity daytime clinical medical management and therapies combined with local structured housing support options.</div>
+            </div>
+        </div>
+
+        <a href="tel:8664319941" class="btn btn-lime">Learn More (866) 431-9941</a>
+    </section>
+
+    <section class="modern-gallery-section">
+        <div class="gallery-header-container">
+            <div class="gallery-title">
+                <h2>Modern <span>Facilities</span> for<br>Modern <span class="underline-text">Treatment</span></h2>
+            </div>
+            <div class="gallery-desc-right">
+                Our treatment locations offer you seclusion, access to a beautiful and a safe space where you can focus on what matters most: your path to recovery.
+                <a href="#">→ Verify Insurance Now</a>
+            </div>
+        </div>
+        
+        <div class="matrix-grid-4x4">
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=300&q=80')"></div>
+            <div class="matrix-cell-photo" style="background-image: url('https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=300&q=80')"></div>
+        </div>
+    </section>
+
+    <section class="therapies-split-block">
+        <div class="therapies-left-content">
+            <div class="tag-label">THERAPEUTIC SOLUTIONS</div>
+            <h2>Innovative <span>Evidence-Based</span> Therapies</h2>
+            <p>At Ocean Hills Recovery, we understand that the goal of rehab and dual diagnosis treatment is to help individuals reclaim their natural way of life. Our comprehensive treatment programs are designed to support you in your journey toward sobriety and mental wellness and help you achieve balance and fulfillment in your daily life.</p>
+            <p>Our treatment programs are designed to teach people how to lead fulfilling lives through the use of a multidisciplinary approach to treatment including:</p>
+            
+            <div class="bullets-dual-column">
+                <div class="bullet-item">Cognitive Behavioral Therapy</div>
+                <div class="bullet-item">Art & Music Therapies</div>
+                <div class="bullet-item">Dialectical Behavioral Therapy</div>
+                <div class="bullet-item">Experiential Therapies</div>
+                <div class="bullet-item">Acceptance & Commitment Therapy</div>
+                <div class="bullet-item">Family/Couples Therapy</div>
+                <div class="bullet-item">Interpersonal Therapy</div>
+                <div class="bullet-item">Hypnotherapy</div>
+                <div class="bullet-item">Motivational Interviewing</div>
+                <div class="bullet-item">EMDR & Trauma Therapies</div>
+                <div class="bullet-item">Medication & Psychiatry</div>
+                <div class="bullet-item">Wellness Activities & Outings</div>
+                <div class="bullet-item">Individual Psychotherapy</div>
+                <div class="bullet-item">Yoga & Mindfulness</div>
+            </div>
+
+            <a href="tel:8664319941" class="btn btn-lime">Call Now (866) 431-9941</a>
+        </div>
+        <div class="therapies-right-graphic"></div>
+    </section>
+
+    <section class="testimonials-section">
+        <h2>"This place saved my life..."</h2>
+        <div class="quotes-container-row">
+            <div class="quote-bubble-card">
+                "My experience at Ocean Hills recovery was life changing the knowledge of their staff, counselors, doctors etc. Saved my life. I truly believe that!! Like most of us, I wasn't the best of clients. I didn't go in there on a winning streak, in fact, quite opposite. I am happy to say they never gave up on me, and I am forever grateful! Thank you Ocean Hills!"
+                <span class="quote-author-sig">Teddy J.</span>
+            </div>
+            <div class="quote-bubble-card">
+                "I was coming to next step to get all of methadone. The detox team did a great job of getting me through the withdrawal I give a shout out to Scott for doing great groups and Inez for helping me get the help I needed after treatment. The 30 days was like a vacation! I have no complaints."
+                <span class="quote-author-sig">Roderick B.</span>
+            </div>
+            <div class="quote-bubble-card">
+                "The I was only out there for 2 weeks, from West Palm Beach. The staff was INCREDIBLE, they really went out of their way for their patients, always remained professional and made the entire experience very warm and comfortable. If not for LA's weather conditions, I would have stayed longer, the total experience was 10/10"
+                <span class="quote-author-sig">Emmy P.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="lower-ribbon-grid">
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="ribbon-img-cell" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80')"></div>
+    </section>
+
+    <section class="lead-engine-section">
+        <h2>Get <span>Life Changing</span> Solutions for Addiction & Recovery</h2>
+        <p>Fill out the form or call the number below and one of our team members will be happy to help you find the care you are looking for.</p>
+        
+        <form class="lead-capture-form" action="#" method="POST">
+            <input type="text" class="form-control-input" placeholder="Name" required>
+            <input type="tel" class="form-control-input" placeholder="🇺🇸 +1 Phone Number" required>
+            <input type="text" class="form-control-input" placeholder="Insurance Carrier">
+            <input type="text" class="form-control-input" placeholder="Member ID Number">
+            <input type="text" class="form-control-input" placeholder="Date Of Birth">
+            <button type="submit" class="btn btn-lime btn-submit-full">submit</button>
+        </form>
+
+        <a href="tel:8664319941" class="btn btn-lime bottom-phone-btn">Call Now (866) 431-9941</a>
+        <div class="lead-engine-subtext">There is no better time to start than NOW!</div>
+    </section>
+
+    <footer class="footer-base">
+        <div class="footer-left-brand-block">
+            <div class="footer-logo-title">
+                <div class="footer-logo-icon-placeholder"></div>
+                Ocean Hills Recovery
+            </div>
+            <p class="footer-brand-blurb">At Ocean Hills Recovery, we are dedicated to providing life-changing treatment for alcohol and substance abuse. We are here to support your recovery journey every step of the way.</p>
+        </div>
+        <div class="footer-right-cta-block">
+            <h4>Are You Or A Loved One Struggling?</h4>
+            <h3>Don't Wait To Receive Help</h3>
+            <p style="font-size: 11px; opacity: 0.8; margin-bottom: 10px;">24/7 Help | No Obligation | 100% Confidential</p>
+            <a href="tel:8664319941" class="btn btn-lime">Call (866) 431-9941</a>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const currentNode = trigger.parentElement;
+                const isAlreadyActive = currentNode.classList.contains('active');
+                
+                // Collapse all nodes
+                document.querySelectorAll('.accordion-node').forEach(node => {
+                    node.classList.remove('active');
+                    const textNode = node.querySelector('.accordion-trigger span');
+                    if(textNode) textNode.innerText = textNode.innerText.replace('−', '+');
+                });
+
+                // Toggle target node
+                if (!isAlreadyActive) {
+                    currentNode.classList.add('active');
+                    const textNode = trigger.querySelector('span');
+                    textNode.innerText = textNode.innerText.replace('+', '−');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
